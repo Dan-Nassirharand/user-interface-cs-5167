@@ -1,6 +1,6 @@
 1: Have you ever tried to edit your social media algorithm
 2: Describe your mental model of your algorithm
-3: Are there times that your algorithm 
+3: Are there times that your algorithm negatively effects your mood
 4: What do you do when you see something you don't like on your algorithm
 5: Describe your ideal algorithm
 6: Which social media platform has the best algorithm (and why)
