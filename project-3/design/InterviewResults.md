@@ -41,7 +41,7 @@
 7: What would you like to be able to change about your algorithm
     length on content, what’s in his sphere 
 8: What do you dislike about social media algorithms
-    seem repetitive, getting into echo chamber. Ragebait content and hurting ppm 
+    seem repetitive, getting into echo chamber. Ragebait content
 9: Do you feel like you are able to change your algorithm (how so? efficently?)
     Yes, but not with much control
 10: Any suggestions for features on an app that lets you change your social media feed
@@ -73,3 +73,76 @@
 
 Random Suggestion: imbue - open source tools. One is for modifying twitter feeds.
 
+1: Users need to have a way to save the state of their feed/algorithm and 'come back' later
+2: Users need to be able to manage how much new / familiar content is on their feed
+3: Users need to be able to easily edit / view their interests
+4: Users (maybe should) be aware of what actions / manage actions that change their algorihtms
+5: Users (Maybe should) be able to change how much their actions vs the edit mode change their algoritm
+6: Users need to be able to share their feed/algorithm states
+7: Users need to be able to filter specific content out of their feed
+8: Users need to be able to manage how often videos repeat
+9: Users need to be able to swap between different 'named' algorithm states
+10: Users need to be able to prompt to create an algoritm
+11: Users need to be able to manage (Create, Edit, Delete) their saved algorithms
+
+999: Users need to be able to edit their algorithm to better their mental health
+    Total number of reels? Emotional intensity of the reels? Filter content? 
+
+998: Users should be able to manage how much liking / veiwing / sharing / searches contributes to algoritm
+
+997: Users should be able to 'freeze' the state of their algorithm
+
+996: Users should be able to change how long their desired content is
+
+995: Users should be able to block AI Content
+
+994: Users should be able to reccomend a video to their algoritm (not going to happen bc not making a feed)
+
+993: Users should be able to manage how they interact with ads (Timed / skip / interactive)
+
+**Notes on Requirements**
+Related to the algoritm - users enjoy "not interested" buttons. That will be kept as is (on feed / not our app)
+Requrements with a X before them are almost more of suggestions
+
+#### How results will shape the design process
+based on the requirements, the following pages will be introduced
+
+Select / Manage Algorithms
+Edit (Specific) Algorithm
+    probably maybe a couple sub-pages
+General algorithm settings / manual inputs (optional like age idk) / About Alogrithms / Disclosure
+
+
+Robot with antea and minus and plus for eyes (Logo / Icon)
+ .   . 
+  \ / 
+|-----|
+| - + |
+| \-/ |
+|-----|
+
+# Matching Requirements to their pages
+1: Users need to have a way to save the state of their feed/algorithm and 'come back' later (Select / Manage)
+2: Users need to be able to manage how much new / familiar content is on their feed (Edit Algorithm)
+3: Users need to be able to easily edit / view their interests (Edit Algorithm)
+4: Users (maybe should) be aware of what actions / manage actions that change their algorihtms (General Settings)
+5: Users (Maybe should) be able to change how much their actions vs the edit mode change their algoritm (General Settings)
+6: Users need to be able to share their feed/algorithm states (Edit Algorithm???)
+7: Users need to be able to filter specific content out of their feed (Edit Algorithm)
+8: Users need to be able to manage how often videos repeat (Edit Algoritm OR General Settings)
+9: Users need to be able to swap between different 'named' algorithm states (Select / Manage)
+10: Users need to be able to prompt to create an algoritm (Select / Manage)
+11: Users need to be able to manage their saved algorithms (Select / Manage)
+
+999: Users need to be able to edit their algorithm to better their mental health
+    Total number of reels? Emotional intensity of the reels? Filter content? 
+
+998: Users should be able to manage how much liking / veiwing / sharing / searches contributes to algoritm
+
+997: Users should be able to 'freeze' the state of their algorithm
+
+996: Users should be able to change how long their desired content is
+
+995: Users should be able to block AI Content
+
+994: Users should be able to reccomend a video to their algoritm (not going to happen bc not making a feed)
