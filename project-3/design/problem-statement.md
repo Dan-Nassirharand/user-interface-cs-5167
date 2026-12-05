@@ -20,13 +20,13 @@ Nearly everyone who uses social media. DataReportal counts 5.81 billion social m
 
 Platforms have changed their ranking rules several times, and regulation of recommender systems is recent.
 
-| Year      | Event                                                                                                                                                                    | Source |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------ |
-| Early     | Facebook ranking was built to maximize clicks, likes, comments, and time on site                                                                                         | [1]    |
-| 2015      | Facebook moved to time spent reading or watching                                                                                                                         | [1]    |
-| 2018-2020 | Facebook shifted to "meaningful social interactions". An angry reaction counted 5 times a like in 2018, and 0 in 2020                                                    | [1]    |
+| Year      | Event                                                                                                                                                                                      | Source |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------ |
+| Early     | Facebook ranking was built to maximize clicks, likes, comments, and time on site                                                                                                           | [1]    |
+| 2015      | Facebook moved to time spent reading or watching                                                                                                                                           | [1]    |
+| 2018-2020 | Facebook shifted to "meaningful social interactions". An angry reaction counted 5 times a like in 2018, and 0 in 2020                                                                      | [1]    |
 | 2022      | The EU adopts the Digital Services Act, which requires platforms to explain their recommender systems (Art. 27), and very large platforms to offer a feed not based on profiling (Art. 38) | [2]    |
-| 2023      | Facebook and Instagram are adding TikTok-style, recommendation-based short video feeds                                                                                   | [1]    |
+| 2023      | Facebook and Instagram are adding TikTok-style, recommendation-based short video feeds                                                                                                     | [1]    |
 
 ## Current Impact
 
@@ -46,7 +46,7 @@ If the problem is solved, users would shape their feeds directly. The same revie
 | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------ |
 | In-feed controls ("Dislike", "Don't recommend")         | Negligible effect, and most unwanted content still appears                                                       | [3]    |
 | Chronological feed                                      | "Just another kind of algorithm". It favors frequent posters and may hide rarer, more carefully prepared content | [1]    |
-| Interest or ad-preference pages                         | They exist, but 74% of Facebook users did not know theirs existed | [4]    |
+| Interest or ad-preference pages                         | They exist, but 74% of Facebook users did not know theirs existed                                                | [4]    |
 | Feed filters, content blockers, and topic-focused feeds | Appear more effective than screen-time nudges, but are reported secondhand in a review                           | [1]    |
 | EU law (Digital Services Act)                           | Sets a minimum for transparency and choice, but applies only in the EU                                           | [2]    |
 
