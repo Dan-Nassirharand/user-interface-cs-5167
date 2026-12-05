@@ -18,15 +18,35 @@
 
 ## Final Sketches
 
-_TODO: Draw one final sketch per screen, and add the images to an `images/` folder next to this file._
-
 ### Home Screen
 
-_TODO: image, and a short note on how it follows from the assessment above._
+![Final home screen sketch](./images/home-final.png)
 
 ### Per-Algorithm Screen
 
-_TODO: image, and a short note on how it follows from the assessment above._
+![Final per-algorithm sketch](./images/per-algorithm-final.png)
+
+## Requirements in the Final Sketches
+
+Due to limited engineering bandwidth, some requirements were cut to deliver a high-quality MVP. This mirrors industry practice, where technical constraints or business needs shape scope. As priorities allow, the MVP would be iterated on to add features and meet the remaining requirements. Simplicity and external consistency (familiar app patterns) guided the design. Numbers refer to [Interview Results](./InterviewResults.md).
+
+### Included
+
+| Requirement                          | In the final sketches                                                                                                     |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| 1, 9: Save and swap named algorithms | Saved algorithms are tiles on Home. Tap one to select it.                                                                 |
+| 10: Create an algorithm              | Create adds a tile and opens Per-Algorithm to customize it. The Home prompt is static instruction text, not a prompt bar. |
+| 11: Manage saved algorithms          | Create and Customize (edit) are on Home. A delete button on Per-Algorithm opens a confirmation popup.                     |
+| 3, 7: Edit interests, filter content | A Topics dropdown, where the user slides topics (such as "Political", "AI", "18+") to prefer or filter them out.          |
+| 2: New vs. familiar                  | A radar chart of tags, including "New". Drag a node to raise or lower it.                                                 |
+
+### Cut for the MVP
+
+| Requirement                          | Reason                                                             |
+| ------------------------------------ | ------------------------------------------------------------------ |
+| 8: Repeats                           | Needs an additional algorithm configuration method                 |
+| 4, 5: See what changes the algorithm | Needs an additional configuration method and a way to show it to users |
+| 6: Share                             | Cut to keep the UI focused and visually simple                     |
 
 ## Note on User Feedback
 
