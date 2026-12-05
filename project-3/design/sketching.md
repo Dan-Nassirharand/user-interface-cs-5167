@@ -35,7 +35,6 @@ Due to limited engineering bandwidth, some requirements were cut to deliver a hi
 | Requirement                          | In the final sketches                                                                                                     |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
 | 1, 9: Save and swap named algorithms | Saved algorithms are tiles on Home. Tap one to select it.                                                                 |
-| 10: Create an algorithm              | Create adds a tile and opens Per-Algorithm to customize it. The Home prompt is static instruction text, not a prompt bar. |
 | 11: Manage saved algorithms          | Create and Customize (edit) are on Home. A delete button on Per-Algorithm opens a confirmation popup.                     |
 | 3, 7: Edit interests, filter content | A Topics dropdown, where the user slides topics (such as "Political", "AI", "18+") to prefer or filter them out.          |
 | 2: New vs. familiar                  | A radar chart of tags, including "New". Drag a node to raise or lower it.                                                 |
@@ -47,6 +46,7 @@ Due to limited engineering bandwidth, some requirements were cut to deliver a hi
 | 8: Repeats                           | Needs an additional algorithm configuration method                 |
 | 4, 5: See what changes the algorithm | Needs an additional configuration method and a way to show it to users |
 | 6: Share                             | Cut to keep the UI focused and visually simple                     |
+| 10: Create an algorithm from a prompt | The Home prompt is static instruction text. Manual creation is covered by requirement 11; prompt-based creation is deferred. |
 
 ## Note on User Feedback
 
