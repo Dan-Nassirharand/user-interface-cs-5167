@@ -15,16 +15,16 @@
 
 The focus of this project is to choose an important problem and design a new interface that addresses it. We chose the problem of **users having little control over their social media feed algorithm**.
 
-*TODO: one or two sentences on why this matters, from the [Problem Statement](./design/problem-statement.md).*
+Users cannot see or easily change the algorithms that decide what they see, which is part of a larger issue of trust between users, companies, and governments. See the [Problem Statement](./design/problem-statement.md) for the research.
 
-**My Algorithm** is a mobile interface that lets users:
+**My Algorithm** is a mobile interface for the first version (MVP) of a tool that lets users:
 
-- Save and switch between named versions of their algorithm
-- Create an algorithm by describing what they want to see
-- Edit interests, content mood, filters, and repeats
-- Freeze and share an algorithm
+- Save, create, edit, and delete named versions of their algorithm, shown as tiles
+- Prefer or filter out topics, such as "Political", "AI", and "18+"
+- Adjust tags such as "Funny", "Long", and "New" on a radar chart
+- Edit an algorithm's title, description, and icon, with a live preview
 
-*TODO: one sentence on what the prototype is (for example, a browser prototype with sample data).*
+The prototype is a browser app with sample data and does not connect to a real social media platform.
 
 [⬆️ Back to Table of Contents](#project-3-my-algorithm)
 
@@ -39,11 +39,14 @@ Researched on its own, before any interviews or sketches.
 ### 2. Needs Finding
 
 Interviews to learn what users need, based on the problem above.
+
 [Interview Questions](./design/InterviewQuestions.md)
 
 [Interview Results and Requirements](./design/InterviewResults.md)
 
 ### 3. Sketching
+
+10+10 sketches of the home and per-algorithm screens, then one final sketch of each. The final sketches include some requirements and cut others for the MVP.
 
 [Sketching](./design/sketching.md)
 
@@ -53,21 +56,23 @@ Interviews to learn what users need, based on the problem above.
 
 ### Home Screen
 
-*TODO: screenshot from `documentation/images/` and a short description.*
+*TODO (implementer): document the home screen with a screenshot from `documentation/images/` and a short description.*
 
 ### Per-Algorithm Screen
 
-*TODO: screenshot and a short description.*
+*TODO (implementer): document the per-algorithm screen with a screenshot and a short description.*
 
 ### How the Requirements Were Addressed
 
-| Requirement | What We Built |
-| -------- | -------- |
-| *TODO* | *TODO* |
+The requirements included and cut for the MVP are listed in [Sketching](./design/sketching.md#requirements-in-the-final-sketches).
+
+*TODO (implementer): after the build, add a table of what was built for each requirement.*
 
 [⬆️ Back to Table of Contents](#project-3-my-algorithm)
 
 ## Implementation
+
+*TODO (implementer): after the build is complete, update this section with your changes: the technical stack, code structure, and run instructions below.*
 
 ### Technical Stack
 
@@ -104,18 +109,49 @@ npm run build    # creates a production build in dist/
 
 ## Future Work
 
-*TODO*
+Requirements were cut to deliver a high-quality MVP (see [Sketching](./design/sketching.md#requirements-in-the-final-sketches) for why). Future iterations would focus on the following:
+
+- **Repeats:** Let users manage how often videos repeat.
+- **See what changes the algorithm:** Show users which actions change their algorithm, and how much their actions count against their edits.
+- **Sharing:** Let users share an algorithm with friends.
+- **Create from a prompt:** Replace the static prompt on the home screen with a prompt bar that creates or edits an algorithm.
+- **User feedback and usability testing:** Show the sketches and the finished prototype to users, as in Project 2.
 
 [⬆️ Back to Table of Contents](#project-3-my-algorithm)
 
 ## AI Use Documentation
 
+In general, AI was used to help format and organize documentation and to help research the problem. The substance of the project, including the interviews, requirements, sketches, and design decisions, was written without the help of AI. AI was not used to replace the team's judgment.
+
+The below list is included to remain in adherence with the class and university
+academic integrity policy.
+
 Generative models were used in the following applications:
 
-- Set up the README and directory structure to match Project 2
-- Draft the template for the [Problem Statement](./design/problem-statement.md)
+- Organize the project files and directories, including setting up the README and folders to match Project 2, and adding the final sketch images
+- Structure and format the design documents
+  - The requirements included and cut in the [Sketching](./design/sketching.md) document were decided by the team. AI asked questions about each requirement and wrote the team's answers into tables.
+- Clean up formatting, grammar, and typos
+  - Interview results were cleaned up for misspellings without changing their meaning. The note on soft requirements was added by the team's direction.
 
-*TODO: add AI use for the research, implementation, and final documentation.*
+### Research and Problem Statement
+
+An AI research agent searched for and summarized sources, starting from sources the team provided, and drafted the [Problem Statement](./design/problem-statement.md). The team chose the problem, set the scope, and directed the framing. Statistics were checked against the source pages, and claims that could not be verified were left out.
+
+### Implementation and Screen Documentation
+
+*TODO: describe how AI was used to build the prototype and its documentation, and link to any per-screen documentation.*
+
+### Final Documentation
+
+*TODO: describe how AI was used to write the final README sections, following [Project 2](../project-2/README.md#final-documentation).*
+
+### Strengths and Limitations of Using AI
+
+- **Strengths:** AI was fast at finding and summarizing sources, and at formatting documents and fixing typos.
+- **Limitations:** AI reported a statistic that its source did not support (that 61% of teens use TikTok daily). It was caught by opening the source page and was corrected, so every statistic needed checking. AI also does not know the reasons behind our design decisions, so it asked the team about each requirement. Because of this, the team made the design choices and reviewed and edited everything AI produced.
+
+*TODO: update after the build.*
 
 [⬆️ Back to Table of Contents](#project-3-my-algorithm)
 
