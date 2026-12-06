@@ -1,7 +1,5 @@
 <script>
   import { path, matchRoute } from './lib/router.js'
-  import AppHeader from './lib/components/AppHeader.svelte'
-  import NavBar from './lib/components/NavBar.svelte'
   import Home from './pages/Home.svelte'
   import AlgorithmPage from './pages/AlgorithmPage.svelte'
 
@@ -13,8 +11,6 @@
     window.scrollTo(0, 0)
   })
 </script>
-
-<AppHeader />
 
 <main>
   {#if route.name === 'home'}
@@ -31,13 +27,12 @@
   {/if}
 </main>
 
-<NavBar />
-
 <style>
+  /* A phone-width column: My Algorithm is a mobile interface. */
   main {
     max-width: 480px;
     margin: 0 auto;
-    padding: 0 1rem 7rem;
+    padding: 0 1rem 2rem;
   }
   .not-found {
     text-align: center;

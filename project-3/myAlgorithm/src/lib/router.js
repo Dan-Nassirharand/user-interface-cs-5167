@@ -1,5 +1,5 @@
-// Hash routing (#/, #/algorithm/<id>). GitHub Pages has no server-side routing, and the
-// repo's 404.html already belongs to project-2, so paths must live in the hash.
+// Hash routing (#/, #/algorithm/new, #/algorithm/<id>). GitHub Pages has no server-side
+// routing, and the repo's 404.html already belongs to project-2, so paths live in the hash.
 import { readable } from 'svelte/store'
 
 function currentPath() {
@@ -19,6 +19,7 @@ export function navigate(to) {
 // Turns a path into { name, params }. Add new routes here.
 export function matchRoute(p) {
   if (p === '/') return { name: 'home', params: {} }
+  if (p === '/algorithm/new') return { name: 'algorithm', params: { id: null } }
   const algorithm = p.match(/^\/algorithm\/([^/]+)$/)
   if (algorithm) return { name: 'algorithm', params: { id: decodeURIComponent(algorithm[1]) } }
   return { name: 'notFound', params: {} }

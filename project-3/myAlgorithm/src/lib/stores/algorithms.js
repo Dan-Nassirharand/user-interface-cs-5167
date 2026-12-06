@@ -1,108 +1,131 @@
 // Shared data for every page. See project-3/design/data-model.md for the contract.
 import { writable, get } from 'svelte/store'
 
-const STORAGE_KEY = 'myAlgorithm.algorithms.v1'
+const ALGORITHMS_KEY = 'myAlgorithm.algorithms.v2'
+const SELECTED_KEY = 'myAlgorithm.selectedId.v2'
 
-// Each setting is a 0-100 slider. The radar chart uses these as its axes, in this order.
-export const SETTINGS = [
-  { key: 'humor', label: 'Humor', minLabel: 'Serious', maxLabel: 'Funny' },
-  { key: 'length', label: 'Length', minLabel: 'Short', maxLabel: 'Long' },
-  { key: 'novelty', label: 'Novelty', minLabel: 'Familiar', maxLabel: 'New' },
-  { key: 'mood', label: 'Mood', minLabel: 'Calm', maxLabel: 'Energetic' },
-  { key: 'education', label: 'Education', minLabel: 'Entertainment', maxLabel: 'Educational' },
+// Radar chart axes, from the final per-algorithm sketch. Each is 0 (none) to 100 (a lot).
+export const TAGS = [
+  { key: 'funny', label: 'Funny' },
+  { key: 'long', label: 'Long' },
+  { key: 'new', label: 'New' },
+  { key: 'informative', label: 'Informative' },
+  { key: 'romance', label: 'Romance' },
 ]
 
-export const TOPICS = [
-  'Comedy',
-  'Education',
-  'Sports',
-  'Gaming',
-  'Music',
-  'Food',
-  'Travel',
-  'Tech',
-  'Fitness',
-  'News',
-]
+// Topics to prefer or filter out. Each is -100 (filter out) to 0 (neutral) to 100 (prefer).
+export const TOPICS = ['Political', 'AI', '18+', 'Fragrance', 'Sports', 'Gaming', 'Music', 'Cooking']
 
-export const DEFAULT_SETTINGS = Object.fromEntries(SETTINGS.map((s) => [s.key, 50]))
+// Icon names for algorithm tiles. AlgorithmIcon.svelte draws each one.
+export const ICONS = ['smile', 'book', 'leaf', 'bolt', 'gamepad', 'heart', 'music', 'star']
 
-const SAMPLE_ALGORITHMS = [
-  {
-    id: 'sample-fun-fast',
-    title: 'Fun & Fast',
-    description: 'Short, funny clips for a quick break.',
-    topics: ['Comedy', 'Gaming'],
-    settings: { humor: 90, length: 15, novelty: 60, mood: 80, education: 10 },
-    blockAI: true,
-    createdAt: 1764950400000,
-    updatedAt: 1764950400000,
-  },
-  {
-    id: 'sample-educational',
-    title: 'Educational',
-    description: 'Longer videos that teach something new.',
-    topics: ['Education', 'Tech'],
-    settings: { humor: 30, length: 75, novelty: 80, mood: 40, education: 90 },
-    blockAI: true,
-    createdAt: 1764950400000,
-    updatedAt: 1764950400000,
-  },
-  {
-    id: 'sample-wind-down',
-    title: 'Wind Down',
-    description: 'Calm, familiar content for the end of the day.',
-    topics: ['Music', 'Travel', 'Food'],
-    settings: { humor: 50, length: 50, novelty: 20, mood: 10, education: 30 },
-    blockAI: false,
-    createdAt: 1764950400000,
-    updatedAt: 1764950400000,
-  },
-]
+export const DEFAULT_TAGS = Object.fromEntries(TAGS.map((t) => [t.key, 50]))
+export const DEFAULT_TOPICS = Object.fromEntries(TOPICS.map((t) => [t, 0]))
 
-function load() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY)
-    if (raw) return JSON.parse(raw)
-  } catch {
-    // Unreadable or blocked storage: fall back to the samples.
+const CREATED = 1764950400000
+
+function sample(id, title, description, icon, tags, topics) {
+  return {
+    id,
+    title,
+    description,
+    icon,
+    tags: { ...DEFAULT_TAGS, ...tags },
+    topics: { ...DEFAULT_TOPICS, ...topics },
+    createdAt: CREATED,
+    updatedAt: CREATED,
   }
-  return structuredClone(SAMPLE_ALGORITHMS)
 }
 
-export const algorithms = writable(load())
+const SAMPLE_ALGORITHMS = [
+  sample('sample-fun-fast', 'Fun & Fast', 'Short, funny clips', 'smile',
+    { funny: 90, long: 10, new: 60, informative: 15, romance: 20 },
+    { Political: -100, AI: -100, Gaming: 40 }),
+  sample('sample-study', 'Study Mode', 'Learn something new', 'book',
+    { funny: 25, long: 75, new: 80, informative: 95, romance: 5 },
+    { Political: -50, AI: -60, '18+': -100 }),
+  sample('sample-wind-down', 'Wind Down', 'Calm and familiar', 'leaf',
+    { funny: 45, long: 55, new: 15, informative: 30, romance: 40 },
+    { Political: -100, Music: 70, Cooking: 40 }),
+  sample('sample-gym', 'Gym Hype', 'Workouts and energy', 'bolt',
+    { funny: 30, long: 30, new: 50, informative: 50, romance: 5 },
+    { Sports: 100, Music: 50, AI: -100 }),
+  sample('sample-gaming', 'Gaming Night', 'Clips and highlights', 'gamepad',
+    { funny: 70, long: 40, new: 55, informative: 20, romance: 5 },
+    { Gaming: 100, Political: -100 }),
+  sample('sample-date-night', 'Date Night', 'Romance and recipes', 'heart',
+    { funny: 50, long: 50, new: 40, informative: 20, romance: 90 },
+    { Cooking: 80, Fragrance: 50, Political: -100 }),
+  sample('sample-music', 'Music Discovery', 'New artists to try', 'music',
+    { funny: 20, long: 45, new: 95, informative: 40, romance: 30 },
+    { Music: 100, AI: -100 }),
+  sample('sample-weekend', 'Weekend Mix', 'A bit of everything', 'star',
+    { funny: 60, long: 50, new: 70, informative: 40, romance: 35 },
+    {}),
+]
 
-algorithms.subscribe((list) => {
+function read(key, fallback) {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(list))
+    const raw = localStorage.getItem(key)
+    if (raw !== null) return JSON.parse(raw)
   } catch {
-    // Storage full or blocked: keep working in memory.
+    // Unreadable or blocked storage: use the fallback.
   }
-})
+  return fallback
+}
+
+function persist(store, key) {
+  store.subscribe((value) => {
+    try {
+      localStorage.setItem(key, JSON.stringify(value))
+    } catch {
+      // Storage full or blocked: keep working in memory.
+    }
+  })
+}
+
+// Every saved algorithm, in display order.
+export const algorithms = writable(read(ALGORITHMS_KEY, structuredClone(SAMPLE_ALGORITHMS)))
+persist(algorithms, ALGORITHMS_KEY)
+
+// The algorithm the user has selected (tapped) on the home page, or null.
+export const selectedId = writable(read(SELECTED_KEY, SAMPLE_ALGORITHMS[0].id))
+persist(selectedId, SELECTED_KEY)
 
 export function getAlgorithm(id) {
   return get(algorithms).find((a) => a.id === id)
 }
 
-// Returns the new algorithm's id.
+// A new, unsaved algorithm with default values, for the create page to start from.
+export function newAlgorithmDraft() {
+  return {
+    title: '',
+    description: '',
+    icon: ICONS[0],
+    tags: { ...DEFAULT_TAGS },
+    topics: { ...DEFAULT_TOPICS },
+  }
+}
+
+// Saves a new algorithm at the end of the list, selects it and returns its id.
 export function createAlgorithm(fields = {}) {
   const now = Date.now()
+  const draft = newAlgorithmDraft()
   const algorithm = {
-    id: crypto.randomUUID(),
-    title: 'Untitled algorithm',
-    description: '',
-    topics: [],
-    blockAI: true,
+    ...draft,
     ...fields,
-    settings: { ...DEFAULT_SETTINGS, ...fields.settings },
+    tags: { ...draft.tags, ...fields.tags },
+    topics: { ...draft.topics, ...fields.topics },
+    id: crypto.randomUUID(),
     createdAt: now,
     updatedAt: now,
   }
-  algorithms.update((list) => [algorithm, ...list])
+  algorithms.update((list) => [...list, algorithm])
+  selectedId.set(algorithm.id)
   return algorithm.id
 }
 
-// Merges changes into the algorithm; settings are merged key by key.
+// Merges changes into an algorithm. Tags and topics are merged key by key.
 export function updateAlgorithm(id, changes) {
   algorithms.update((list) =>
     list.map((a) =>
@@ -110,7 +133,8 @@ export function updateAlgorithm(id, changes) {
         ? {
             ...a,
             ...changes,
-            settings: { ...a.settings, ...changes.settings },
+            tags: { ...a.tags, ...changes.tags },
+            topics: { ...a.topics, ...changes.topics },
             id: a.id,
             createdAt: a.createdAt,
             updatedAt: Date.now(),
@@ -120,11 +144,18 @@ export function updateAlgorithm(id, changes) {
   )
 }
 
+// Removes an algorithm. If it was selected, nothing is selected afterwards.
 export function deleteAlgorithm(id) {
   algorithms.update((list) => list.filter((a) => a.id !== id))
+  selectedId.update((current) => (current === id ? null : current))
+}
+
+export function selectAlgorithm(id) {
+  selectedId.set(id)
 }
 
 // For demos and testing: put the sample algorithms back.
 export function resetToSamples() {
   algorithms.set(structuredClone(SAMPLE_ALGORITHMS))
+  selectedId.set(SAMPLE_ALGORITHMS[0].id)
 }

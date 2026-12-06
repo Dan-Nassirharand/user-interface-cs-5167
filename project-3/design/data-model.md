@@ -1,13 +1,14 @@
-# MyAlgorithm: Shared Data and Routing
+# My Algorithm: Shared Data and Routing
 
 All algorithm data lives in one Svelte store. Every page reads and writes through it, so the
-home page, the per-algorithm page, the radar chart and the filters always show the same data.
+home page, the per-algorithm page, the radar chart and the topics always show the same data.
+The data follows the [final sketches](./sketching.md#final-sketches).
 
 - Store: `myAlgorithm/src/lib/stores/algorithms.js`
 - Router: `myAlgorithm/src/lib/router.js`
 
-Data is saved to `localStorage` automatically, so it survives a page refresh. Three sample
-algorithms are loaded the first time the app opens.
+Data is saved to `localStorage` automatically, so it survives a page refresh. Eight sample
+algorithms are loaded the first time the app opens, so the home page has two pages to swipe.
 
 ## The algorithm object
 
@@ -15,59 +16,85 @@ algorithms are loaded the first time the app opens.
 {
   id: 'sample-fun-fast',          // string, unique. New ones get a random UUID.
   title: 'Fun & Fast',            // string
-  description: 'Short, funny clips for a quick break.', // string, one short line
-  topics: ['Comedy', 'Gaming'],   // strings, each one from TOPICS
-  settings: {                     // numbers from 0 to 100
-    humor: 90,                    // 0 = Serious,       100 = Funny
-    length: 15,                   // 0 = Short,         100 = Long
-    novelty: 60,                  // 0 = Familiar,      100 = New
-    mood: 80,                     // 0 = Calm,          100 = Energetic
-    education: 10,                // 0 = Entertainment, 100 = Educational
+  description: 'Short, funny clips', // string, a few words (it must fit on a tile)
+  icon: 'smile',                  // one of ICONS
+  tags: {                         // radar chart values, 0 (none) to 100 (a lot)
+    funny: 90,
+    long: 10,
+    new: 60,                      // new vs. familiar content (requirement 2)
+    informative: 15,
+    romance: 20,
   },
-  blockAI: true,                  // boolean: hide AI-generated content
+  topics: {                       // -100 (filter out) to 0 (neutral) to 100 (prefer)
+    Political: -100,
+    AI: -100,                     // filtering out AI content (soft requirement 995)
+    '18+': 0,
+    Fragrance: 0,
+    Sports: 0,
+    Gaming: 40,
+    Music: 0,
+    Cooking: 0,
+  },
   createdAt: 1764950400000,       // number, ms timestamp (set by the store)
   updatedAt: 1764950400000,       // number, ms timestamp (set by the store)
 }
 ```
 
-The settings come from our interviews: people wanted to control humor, video length, how much
-new versus familiar content they see, and their mood, and to block AI content.
-
 ## What the store exports
 
 | Export | What it is |
 |---|---|
-| `algorithms` | Writable store holding the array of algorithms. Read it in a component with `$algorithms`. |
-| `SETTINGS` | Array of `{ key, label, minLabel, maxLabel }`, one per setting. **Use this for slider labels and the radar chart's axes** instead of hard-coding them. |
-| `TOPICS` | Array of topic names. **Use this for the topic filters.** |
-| `DEFAULT_SETTINGS` | Every setting at 50. |
+| `algorithms` | Writable store holding the array of algorithms, in display order. Read it in a component with `$algorithms`. |
+| `selectedId` | Writable store holding the id of the algorithm selected on the home page, or `null`. |
+| `TAGS` | Array of `{ key, label }`. **Use this for the radar chart's axes** instead of hard-coding them. |
+| `TOPICS` | Array of topic names. **Use this for the Topics dropdown.** |
+| `ICONS` | Array of icon names. **Use this for the icon dropdown**, and draw each with `AlgorithmIcon.svelte`. |
+| `DEFAULT_TAGS`, `DEFAULT_TOPICS` | Every tag at 50, every topic at 0. |
+| `newAlgorithmDraft()` | An unsaved algorithm with default values, to start the create page from. |
 | `getAlgorithm(id)` | Returns one algorithm, or `undefined`. |
-| `createAlgorithm(fields?)` | Adds an algorithm and returns its new `id`. Any field left out gets a default. |
-| `updateAlgorithm(id, changes)` | Saves changes. `settings` are merged key by key, so `{ settings: { humor: 70 } }` changes only humor. |
-| `deleteAlgorithm(id)` | Removes an algorithm. |
-| `resetToSamples()` | Puts the three sample algorithms back (handy for demos and testing). |
+| `createAlgorithm(fields)` | Saves a new algorithm, selects it and returns its new `id`. Any field left out gets a default. |
+| `updateAlgorithm(id, changes)` | Saves changes. `tags` and `topics` are merged key by key, so `{ tags: { funny: 70 } }` changes only Funny. |
+| `deleteAlgorithm(id)` | Removes an algorithm. If it was selected, nothing is selected afterwards. |
+| `selectAlgorithm(id)` | Selects an algorithm. |
+| `resetToSamples()` | Puts the eight sample algorithms back (handy for demos and testing). |
 
-Example:
+## Shared components and styles
+
+| File | Use it for |
+|---|---|
+| `src/lib/components/AppHeader.svelte` | The header on every page: logo, a prompt line, and one action button passed as children. |
+| `src/lib/components/AlgorithmTile.svelte` | An algorithm tile. With `onclick` it is a button (home page); without, a plain tile, for the **live preview** on the per-algorithm page. |
+| `src/lib/components/AlgorithmIcon.svelte` | Draws an icon from `ICONS`: `<AlgorithmIcon name="book" size={24} />` |
+| `src/app.css` | Colors, sizes and shadows as CSS variables, and the button classes `btn btn-primary`, `btn btn-secondary` and `btn btn-danger`. |
+
+Example of the per-algorithm page using these:
 
 ```svelte
 <script>
-  import { algorithms, SETTINGS, updateAlgorithm, deleteAlgorithm } from '../lib/stores/algorithms.js'
+  import AppHeader from '../lib/components/AppHeader.svelte'
+  import AlgorithmTile from '../lib/components/AlgorithmTile.svelte'
+  import { getAlgorithm, newAlgorithmDraft, createAlgorithm, updateAlgorithm } from '../lib/stores/algorithms.js'
+  import { navigate } from '../lib/router.js'
 
-  let { id } = $props()
-  let algorithm = $derived($algorithms.find((a) => a.id === id))
+  let { id } = $props() // null when creating a new algorithm
+  let draft = $state(structuredClone(id === null ? newAlgorithmDraft() : getAlgorithm(id)))
+
+  function confirm() {
+    if (id === null) createAlgorithm(draft)
+    else updateAlgorithm(id, draft)
+    navigate('/')
+  }
 </script>
 
-{#each SETTINGS as s}
-  <label>
-    {s.minLabel}
-    <input type="range" min="0" max="100" value={algorithm.settings[s.key]}
-      oninput={(e) => updateAlgorithm(id, { settings: { [s.key]: +e.target.value } })} />
-    {s.maxLabel}
-  </label>
-{/each}
+<AppHeader prompt={id === null ? 'New Algorithm' : 'Edit Algorithm'}>
+  <button class="btn btn-primary" onclick={confirm}>Confirm</button>
+</AppHeader>
+
+<AlgorithmTile algorithm={draft} />  <!-- updates as the user types -->
+<input bind:value={draft.title} />
 ```
 
-To change the data shape, talk to Person 1 first, since every page depends on it.
+To change the data shape, talk to the team first, since every page depends on it.
 
 ## Routing
 
@@ -76,10 +103,10 @@ already belongs to project-2.
 
 | URL | Page | File |
 |---|---|---|
-| `#/` | Home | `src/pages/Home.svelte` (Person 1) |
-| `#/algorithm/<id>` | One algorithm | `src/pages/AlgorithmPage.svelte` (Person 2; Person 3's radar chart and filters go here too) |
+| `#/` | Home | `src/pages/Home.svelte` |
+| `#/algorithm/new` | Create an algorithm (`id` is `null`) | `src/pages/AlgorithmPage.svelte` |
+| `#/algorithm/<id>` | Edit an algorithm | `src/pages/AlgorithmPage.svelte` |
 
-- Link to a page with a normal link: `<a href="#/algorithm/{id}">`.
 - Go to a page from code: `import { navigate } from '../lib/router.js'`, then `navigate('/')`.
 - New page: add a pattern in `matchRoute()` in `router.js` and a branch in `App.svelte`.
 

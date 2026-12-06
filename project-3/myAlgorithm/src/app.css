@@ -9,7 +9,7 @@
   --accent: #6d3fd8;
   --accent-strong: #5228b8;
   --accent-soft: #ece5fc;
-  --accent-gradient: linear-gradient(135deg, #6d3fd8 0%, #c2410c 100%);
+  --accent-muted: #b9a3ef;
   --danger: #c0262d;
 
   --radius-sm: 8px;
@@ -56,6 +56,46 @@ a {
 :focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* Buttons shared by every page: .btn plus .btn-primary (main action, such as Create or
+   Confirm), .btn-secondary (such as Customize or Home) or .btn-danger (such as Delete). */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.2rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn-primary {
+  color: #fff;
+  background: var(--accent);
+}
+.btn-primary:not(:disabled):hover {
+  background: var(--accent-strong);
+}
+.btn-secondary {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--border);
+}
+.btn-secondary:not(:disabled):hover {
+  border-color: var(--accent-muted);
+}
+.btn-danger {
+  color: #fff;
+  background: var(--danger);
 }
 
 .visually-hidden {

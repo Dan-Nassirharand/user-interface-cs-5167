@@ -56,7 +56,11 @@ Interviews to learn what users need, based on the problem above.
 
 ### Home Screen
 
-*TODO (implementer): document the home screen with a screenshot from `documentation/images/` and a short description.*
+<img src="./documentation/images/home-selected.png" alt="The home screen with six algorithm tiles in two columns. Study Mode is selected and has a colored border and a check mark." width="300" />
+
+The home screen asks "Which algorithm today?" and shows the saved algorithms as tiles with a title, icon and short description. Tapping a tile selects it as the algorithm to use, and the selection is remembered. With more than six algorithms, the user swipes through pages, shown by dots under the tiles. **Create** opens a new algorithm, and **Customize** opens the selected one to edit or delete.
+
+More details: [Home Screen Documentation](./documentation/HomeScreenDocs.md)
 
 ### Per-Algorithm Screen
 
@@ -163,6 +167,6 @@ An AI research agent searched for and summarized sources, starting from sources 
 
 ## Link to Repo and Hosted Application
 [GitHub Repo](https://github.com/Dan-Nassirharand/user-interface-cs-5167/tree/main/project-3)  
-*TODO: hosted app link.*
+[Hosted Application](https://dan-nassirharand.github.io/user-interface-cs-5167/project-3/)
 
 [⬆️ Back to Table of Contents](#project-3-my-algorithm)
