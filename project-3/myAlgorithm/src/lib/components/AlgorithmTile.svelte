@@ -79,12 +79,27 @@
     border-radius: 50%;
     color: #fff;
     background: var(--accent);
+    animation: pop 0.2s ease-out;
+  }
+  @keyframes pop {
+    from {
+      transform: scale(0.4);
+      opacity: 0;
+    }
   }
 
   .title {
     font-weight: 700;
     font-size: 0.95rem;
     line-height: 1.25;
+    /* Leave room for the check mark, and keep long titles to two lines. */
+    padding: 0 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
   }
   .icon {
     display: grid;
@@ -94,10 +109,23 @@
     border-radius: var(--radius-sm);
     color: var(--accent);
     background: var(--accent-soft);
+    transition:
+      background 0.15s,
+      color 0.15s;
+  }
+  .selected .icon {
+    color: #fff;
+    background: var(--accent);
   }
   .description {
     color: var(--text-muted);
     font-size: 0.8rem;
     line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
   }
 </style>

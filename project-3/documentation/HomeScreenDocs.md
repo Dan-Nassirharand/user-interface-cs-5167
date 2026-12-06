@@ -17,13 +17,14 @@ one question, **"Which algorithm today?"**, and shows the user's saved algorithm
 - **Tiles:** each saved algorithm is a tile with its title, icon and a short description.
   Tiles are laid out two across and three down.
 - **Selecting:** tapping a tile selects it as the algorithm to use. The selected tile gets a
-  colored border and a check mark, and the text under the buttons says which algorithm is in
+  colored border, a filled icon and a check mark, and the text under the buttons says which algorithm is in
   use (for example "Using Study Mode"). The selection is remembered when the app is closed.
   This covers requirements 1 and 9: saving the state of a feed and swapping between named
   algorithms.
 - **Pages:** when there are more than six algorithms, the user swipes left and right through
-  pages, as in the sketch. The dots under the tiles show the current page and can be tapped to
-  jump to a page. Keyboard users can focus the tiles area and use the arrow keys.
+  pages, as in the sketch. On a computer, the pages can be dragged with the mouse. The dots
+  under the tiles show the current page and can be tapped to jump to a page. Keyboard users can
+  focus the tiles area and use the arrow keys.
 - **Create:** the button in the top right opens the per-algorithm screen to create a new
   algorithm.
 - **Customize:** the button under the tiles opens the selected algorithm on the per-algorithm
@@ -47,7 +48,10 @@ The prompt at the top is a static question. Creating an algorithm by typing a pr
   them. The sketches name external consistency as a goal.
 - **Visible status.** The selected tile is marked in two ways (border and check mark) and
   named in text, so the state does not depend on color alone.
-- **Error prevention.** Customize cannot be pressed with nothing selected.
+- **Error prevention.** Customize cannot be pressed with nothing selected, and dragging
+  between pages does not select the tile the drag started on.
+- **Long text.** Titles and descriptions longer than two lines are cut off with "…", so every
+  tile keeps the same size and the grid stays even.
 
 ## Moving Between Screens
 

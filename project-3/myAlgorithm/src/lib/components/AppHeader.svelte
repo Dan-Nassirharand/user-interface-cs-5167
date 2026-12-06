@@ -38,6 +38,9 @@
     font-weight: 700;
     font-size: 1.1rem;
   }
+  .brand :global(svg) {
+    color: var(--accent);
+  }
   .prompt {
     margin-top: 1rem;
     font-size: 1.6rem;

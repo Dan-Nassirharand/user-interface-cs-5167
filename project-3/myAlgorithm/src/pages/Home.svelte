@@ -33,6 +33,43 @@
     currentPage = i
   }
 
+  // Mouse dragging, so pages can be swiped on a laptop too. Touch screens and trackpads
+  // already swipe through the browser's own scrolling.
+  let drag = null
+  let dragging = $state(false)
+  let justDragged = false
+  const DRAG_START = 6 // px moved before a press counts as a drag instead of a tap
+  const PAGE_TURN = 50 // px dragged to move to the next page
+
+  function onPointerDown(event) {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return
+    drag = { id: event.pointerId, x: event.clientX, left: pager.scrollLeft, page: currentPage }
+  }
+
+  function onPointerMove(event) {
+    if (!drag || event.pointerId !== drag.id) return
+    const dx = event.clientX - drag.x
+    if (!dragging && Math.abs(dx) > DRAG_START) {
+      dragging = true
+      pager.setPointerCapture(event.pointerId)
+    }
+    if (dragging) pager.scrollLeft = drag.left - dx
+  }
+
+  function onPointerUp(event) {
+    if (!drag || event.pointerId !== drag.id) return
+    if (dragging) {
+      const dx = event.clientX - drag.x
+      const step = dx < -PAGE_TURN ? 1 : dx > PAGE_TURN ? -1 : 0
+      dragging = false
+      goToPage(Math.min(Math.max(drag.page + step, 0), pages.length - 1))
+      // The click that ends a drag must not select the tile under the pointer.
+      justDragged = true
+      setTimeout(() => (justDragged = false))
+    }
+    drag = null
+  }
+
   function onKeydown(event) {
     if (event.key === 'ArrowRight' && currentPage < pages.length - 1) goToPage(currentPage + 1)
     if (event.key === 'ArrowLeft' && currentPage > 0) goToPage(currentPage - 1)
@@ -51,8 +88,13 @@
   <div
     class="pager"
     bind:this={pager}
+    class:dragging
     onscroll={onScroll}
     onkeydown={onKeydown}
+    onpointerdown={onPointerDown}
+    onpointermove={onPointerMove}
+    onpointerup={onPointerUp}
+    onpointercancel={onPointerUp}
     tabindex="0"
     role="region"
     aria-label="Saved algorithms. Use the arrow keys or swipe to see more."
@@ -64,7 +106,7 @@
             <AlgorithmTile
               {algorithm}
               selected={algorithm.id === $selectedId}
-              onclick={() => selectAlgorithm(algorithm.id)}
+              onclick={() => justDragged || selectAlgorithm(algorithm.id)}
             />
           </li>
         {/each}
@@ -118,6 +160,11 @@
     scrollbar-width: none;
     /* Each page has 6px of padding so the selection ring is not clipped; this cancels it out. */
     margin: -6px;
+  }
+  .pager.dragging {
+    scroll-snap-type: none;
+    cursor: grabbing;
+    user-select: none;
   }
   .pager::-webkit-scrollbar {
     display: none;
