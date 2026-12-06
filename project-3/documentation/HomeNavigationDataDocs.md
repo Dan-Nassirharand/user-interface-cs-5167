@@ -1,6 +1,6 @@
 # Home Page, Navigation, Shared Data and Deployment
 
-by Yun Hao (Person 1), in collaboration with Claude Code
+by Yun Hao, in collaboration with Claude Code
 
 This part of MyAlgorithm is the starting point of the app and the foundation the other pages
 are built on: the home page, the navigation shown on every page, the shared algorithm data,
@@ -117,7 +117,7 @@ page can be refreshed or shared without breaking.
 
 This part was built by Yun Hao in collaboration with Claude Code (model: `claude-opus-5-5`). Claude Code was used to:
 
-- Plan the split of Person 1's work and the order to do it in, so that the shared data was ready
+- Plan the work for these features and the order to do it in, so that the shared data was ready
   before the other pages needed it
 - Write the code for the home page, navigation, shared data, routing and deployment, following
   the 10+10 sketches and the interview results
