@@ -53,6 +53,14 @@ The prompt at the top is a static question. Creating an algorithm by typing a pr
 - **Long text.** Titles and descriptions longer than two lines are cut off with "…", so every
   tile keeps the same size and the grid stays even.
 
+## Phone Frame
+
+My Algorithm is a mobile interface. On a phone it fills the screen. On a computer, such as a
+laptop at the showcase, it is shown inside a phone frame so that it looks and is sized the way
+it was designed, instead of a narrow column in the middle of a wide window.
+
+<img src="./images/phone-frame.png" alt="The home screen shown inside a phone frame in the middle of a desktop browser window" width="600" />
+
 ## Moving Between Screens
 
 There is no separate navigation bar. As in the final sketches, every screen has the same header
@@ -104,6 +112,7 @@ so with hash URLs a screen can be refreshed or shared without breaking.
 | `src/lib/components/RobotLogo.svelte` | The robot logo, drawn as an SVG |
 | `src/lib/stores/algorithms.js` | Shared algorithm data and the functions to change it |
 | `src/lib/router.js` | Hash routing |
+| `src/App.svelte` | Chooses the screen from the URL and draws the phone frame on computers |
 | `src/app.css` | Colors, sizes, shadows and button styles shared by every screen |
 
 ## AI Disclosure

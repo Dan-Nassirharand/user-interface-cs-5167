@@ -67,6 +67,16 @@ algorithms are loaded the first time the app opens, so the home page has two pag
 | `src/lib/components/AlgorithmIcon.svelte` | Draws an icon from `ICONS`: `<AlgorithmIcon name="book" size={24} />` |
 | `src/app.css` | Colors, sizes and shadows as CSS variables, and the button classes `btn btn-primary`, `btn btn-secondary` and `btn btn-danger`. |
 
+### Phone frame
+
+On a computer, the whole app is shown inside a phone frame (`App.svelte`), and pages scroll
+inside the frame, not the browser window. Keep this in mind for:
+
+- **Popups** (such as the delete confirmation): use an element with `position: fixed; inset: 0`
+  for the overlay. It stays inside the phone screen. Avoid `<dialog>.showModal()`, which always
+  covers the whole browser window.
+- **Scrolling from code**: scroll the element, not `window`.
+
 Example of the per-algorithm page using these:
 
 ```svelte
