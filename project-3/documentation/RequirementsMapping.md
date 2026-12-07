@@ -18,10 +18,10 @@ are in the MVP was decided in [Sketching](../design/sketching.md#requirements-in
 | 1, 9 | | Confirm saves an algorithm's name and settings | Per-algorithm | Person 2 | 🔄 |
 | 11 | Manage saved algorithms | Create and Customize buttons on Home | Home | Person 1 | ✅ |
 | 11 | | Edit the title, description and icon with a live preview; delete with a confirmation popup | Per-algorithm | Person 2 | 🔄 |
-| 3, 7 | Edit interests and filter content out | Topics dropdown where each topic slides from filter out to prefer | Per-algorithm | Person 3 | 🔄 |
-| 2 | Manage new vs. familiar content | Radar chart with a *New* tag; drag a node to raise or lower it | Per-algorithm | Person 3 | 🔄 |
-| 995 (soft) | Block AI content | *AI* is one of the topics, so it can be filtered out | Per-algorithm | Person 3 | 🔄 |
-| 996 (soft) | Change how long content is | *Long* tag on the radar chart | Per-algorithm | Person 3 | 🔄 |
+| 3, 7 | Edit interests and filter content out | Bindable Topics dropdown with eight sliders from −100 (filter out) to +100 (prefer) | Per-algorithm | Person 3 | ✅ |
+| 2 | Manage new vs. familiar content | Interactive *New* radar axis with pointer and keyboard controls | Per-algorithm | Person 3 | ✅ |
+| 995 (soft) | Block AI content | *AI* topic can be set to −100 in the saved configuration | Per-algorithm | Person 3 | ✅ |
+| 996 (soft) | Change how long content is | Interactive *Long* radar axis | Per-algorithm | Person 3 | ✅ |
 
 ### Cut for the MVP
 
