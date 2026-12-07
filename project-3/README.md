@@ -56,23 +56,29 @@ Interviews to learn what users need, based on the problem above.
 
 ### Home Screen
 
-*TODO (implementer): document the home screen with a screenshot from `documentation/images/` and a short description.*
+<img src="./documentation/images/home-selected.png" alt="The home screen with six algorithm tiles in two columns. Study Mode is selected and has a colored border and a check mark." width="300" />
+
+Home shows the selection above a three-row, two-column grid. Tap a tile to select it and tap it again to clear the selection. Press and hold a tile, then drag it to a new position to reorder the grid. The browser remembers both the selection and tile order. Swipe or use the dots above **Customize** to move between pages. In the desktop phone frame, the island displays the selected algorithm's icon. **Create** starts a new algorithm, and **Customize** opens the selected algorithm.
+
+More details: [Home Screen Documentation](./documentation/HomeScreenDocs.md)
 
 ### Per-Algorithm Screen
 
-*TODO (implementer): document the per-algorithm screen with a screenshot and a short description.*
+<img src="./documentation/images/algorithm-editor.png" alt="The algorithm editor with a live tile preview, editable settings, and radar chart." width="300" />
+
+**Create** starts a draft and **Customize** opens a saved algorithm. The scaled tile preview updates as you change the title, description, or icon. Adjust preferences with the radar chart or open **Topics** to adjust sliders in a bottom sheet. **Close** returns to the editor. **Confirm** saves the draft, **Home** discards it, and the trash button opens a delete confirmation.
+
+[Per-Algorithm Screen Documentation](./documentation/AlgorithmScreenDocs.md)
 
 ### How the Requirements Were Addressed
 
 The requirements included and cut for the MVP are listed in [Sketching](./design/sketching.md#requirements-in-the-final-sketches).
 
-*TODO (implementer): after the build, add a table of what was built for each requirement.*
+The [Requirements Mapping](./documentation/RequirementsMapping.md) connects the implemented features to the interview and assignment requirements.
 
 [⬆️ Back to Table of Contents](#project-3-my-algorithm)
 
 ## Implementation
-
-*TODO (implementer): after the build is complete, update this section with your changes: the technical stack, code structure, and run instructions below.*
 
 ### Technical Stack
 
@@ -92,7 +98,9 @@ myAlgorithm/
 └── src/
     ├── main.js                # mounts <App />
     ├── App.svelte             # root component
-    └── app.css                # global styles
+    ├── app.css                # global styles
+    ├── pages/                 # Home and per-algorithm editor
+    └── lib/                   # shared components, hash router, and persistent store
 ```
 
 ### Running Locally
@@ -140,18 +148,16 @@ An AI research agent searched for and summarized sources, starting from sources 
 
 ### Implementation and Screen Documentation
 
-*TODO: describe how AI was used to build the prototype and its documentation, and link to any per-screen documentation.*
+Claude Code assisted with the home screen, shared components, routing, and deployment. OpenAI Codex implemented the editor, integrated the existing radar and topic controls, verified browser flows, and captured the editor screenshots. See the [Home Screen Documentation](./documentation/HomeScreenDocs.md#ai-disclosure) and [Per-Algorithm Screen Documentation](./documentation/AlgorithmScreenDocs.md#ai-disclosure).
 
 ### Final Documentation
 
-*TODO: describe how AI was used to write the final README sections, following [Project 2](../project-2/README.md#final-documentation).*
+OpenAI Codex drafted the editor instructions, updated the implementation overview, and reconciled the requirements mapping with the verified editor flows.
 
 ### Strengths and Limitations of Using AI
 
 - **Strengths:** AI was fast at finding and summarizing sources, and at formatting documents and fixing typos.
 - **Limitations:** AI reported a statistic that its source did not support (that 61% of teens use TikTok daily). It was caught by opening the source page and was corrected, so every statistic needed checking. AI also does not know the reasons behind our design decisions, so it asked the team about each requirement. Because of this, the team made the design choices and reviewed and edited everything AI produced.
-
-*TODO: update after the build.*
 
 [⬆️ Back to Table of Contents](#project-3-my-algorithm)
 
@@ -163,6 +169,6 @@ An AI research agent searched for and summarized sources, starting from sources 
 
 ## Link to Repo and Hosted Application
 [GitHub Repo](https://github.com/Dan-Nassirharand/user-interface-cs-5167/tree/main/project-3)  
-*TODO: hosted app link.*
+[Hosted Application](https://dan-nassirharand.github.io/user-interface-cs-5167/project-3/)
 
 [⬆️ Back to Table of Contents](#project-3-my-algorithm)

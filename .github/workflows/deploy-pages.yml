@@ -3,6 +3,7 @@ name: Deploy projects to GitHub Pages
 # A repository has a single GitHub Pages site, so every project is built here and published together:
 #   project-1 -> https://dan-nassirharand.github.io/user-interface-cs-5167/
 #   project-2 -> https://dan-nassirharand.github.io/user-interface-cs-5167/project-2/
+#   project-3 -> https://dan-nassirharand.github.io/user-interface-cs-5167/project-3/
 
 on:
   push:
@@ -10,6 +11,7 @@ on:
     paths:
       - "project-1/**"
       - "project-2/newCraigslist/**"
+      - "project-3/myAlgorithm/**"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
@@ -35,6 +37,7 @@ jobs:
           cache-dependency-path: |
             project-1/package-lock.json
             project-2/newCraigslist/package-lock.json
+            project-3/myAlgorithm/package-lock.json
 
       - name: Build project-1
         working-directory: project-1
@@ -48,11 +51,19 @@ jobs:
           npm ci
           npm run build
 
+      - name: Build project-3
+        working-directory: project-3/myAlgorithm
+        run: |
+          npm ci
+          npm run build
+
       - name: Combine sites
         run: |
-          mkdir -p site/project-2
+          mkdir -p site/project-2 site/project-3
           cp -r project-1/dist/. site/
           cp -r project-2/newCraigslist/dist/. site/project-2/
+          # project-3 uses hash routing (#/...), so it needs no 404.html fallback.
+          cp -r project-3/myAlgorithm/dist/. site/project-3/
           # GitHub Pages has no server-side routing. Unknown paths, such as a refresh on
           # /project-2/location, are served 404.html, so it loads the project-2 app, which
           # reads the URL and shows the right screen.
