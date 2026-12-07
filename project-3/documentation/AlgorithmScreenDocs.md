@@ -8,7 +8,7 @@
 
 - **Create** opens a blank draft. **Customize** opens the selected algorithm with its saved settings.
 - **Title**, **Description**, and **Icon** update the preview immediately. The preview uses the home tile's proportions at 88% scale. The Icon control shows the current icon and opens a scrollable list beneath the control.
-- Drag a radar point or use the arrow keys on a focused point to change a content preference. Expand **Topics** and move each slider left to filter the topic out or right to prefer it. The **Home** and trash buttons follow the last slider when the list is open.
+- Drag a radar point or use the arrow keys on a focused point to change a content preference. **Topics** opens a bottom sheet over the editor. Scroll within the sheet and move each slider left to filter the topic out or right to prefer it. **Close** returns to the editor and keeps the changes in the draft.
 - **Confirm** saves the title, description, icon, and all preferences, then returns to Home. The title is required, and a new algorithm becomes the selected tile. The saved settings survive a reload in the same browser.
 - **Home** and the app logo return to Home and discard the draft.
 - The trash button appears for saved algorithms. Its confirmation dialog stays centered in the visible phone screen or browser viewport as you scroll. **Cancel** or **Escape** closes the dialog and keeps the draft. **Delete** removes the saved algorithm and returns to Home.

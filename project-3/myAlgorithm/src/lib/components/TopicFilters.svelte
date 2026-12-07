@@ -4,7 +4,6 @@
   // Bind this to an editable draft. Saving remains the parent page's responsibility.
   let { topics = $bindable({ ...DEFAULT_TOPICS }) } = $props()
   const id = $props.id()
-  let expanded = $state(false)
 
   function valueFor(topic) {
     const value = topics?.[topic]
@@ -29,46 +28,31 @@
 </script>
 
 <section class="topic-filters" aria-label="Topic filters">
-  <button
-    type="button"
-    class="btn btn-secondary topics-button"
-    aria-expanded={expanded}
-    aria-controls="{id}-panel"
-    onclick={() => (expanded = !expanded)}
-  >
-    Topics
-    <svg class:expanded width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-    </svg>
-  </button>
+  <p class="hint" id="{id}-hint">Move left to filter out, or right to prefer.</p>
 
-  <div id="{id}-panel" class="topics-panel" hidden={!expanded}>
-    <p class="hint" id="{id}-hint">Move left to filter out, or right to prefer.</p>
-
-    {#each TOPICS as topic, index (topic)}
-      {@const value = valueFor(topic)}
-      <div class="topic-row">
-        <div class="topic-label">
-          <label for="{id}-topic-{index}">{topic}</label>
-          <output for="{id}-topic-{index}" aria-live="off">
-            {signed(value)} · {preference(value)}
-          </output>
-        </div>
-        <input
-          id="{id}-topic-{index}"
-          type="range"
-          min="-100"
-          max="100"
-          step="1"
-          {value}
-          style:--progress="{(value + 100) / 2}%"
-          aria-describedby="{id}-hint"
-          aria-valuetext="{signed(value)}: {preference(value)}"
-          oninput={(event) => updateTopic(topic, event)}
-        />
+  {#each TOPICS as topic, index (topic)}
+    {@const value = valueFor(topic)}
+    <div class="topic-row">
+      <div class="topic-label">
+        <label for="{id}-topic-{index}">{topic}</label>
+        <output for="{id}-topic-{index}" aria-live="off">
+          {signed(value)} · {preference(value)}
+        </output>
       </div>
-    {/each}
-  </div>
+      <input
+        id="{id}-topic-{index}"
+        type="range"
+        min="-100"
+        max="100"
+        step="1"
+        {value}
+        style:--progress="{(value + 100) / 2}%"
+        aria-describedby="{id}-hint"
+        aria-valuetext="{signed(value)}: {preference(value)}"
+        oninput={(event) => updateTopic(topic, event)}
+      />
+    </div>
+  {/each}
 </section>
 
 <style>
@@ -76,31 +60,6 @@
     --track-height: 6px;
     --thumb-size: 18px;
     width: 100%;
-  }
-
-  .topics-button {
-    display: flex;
-    min-width: 10rem;
-    min-height: 44px;
-    margin: 0 auto;
-  }
-
-  .topics-button svg {
-    flex: none;
-    transition: transform 0.15s;
-  }
-
-  .topics-button svg.expanded {
-    transform: rotate(180deg);
-  }
-
-  .topics-panel {
-    margin-top: 0.75rem;
-    padding: 0.875rem 1rem 0.5rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    background: var(--surface);
-    box-shadow: var(--shadow);
   }
 
   .topic-label {

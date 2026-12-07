@@ -49,10 +49,13 @@
     margin: 0 auto;
     padding: 0 clamp(1.125rem, 6vw, 1.5rem) 2rem;
   }
+  .screen,
+  .has-footer main {
+    min-height: 99dvh;
+  }
   .has-footer main {
     display: flex;
     flex-direction: column;
-    min-height: 100dvh;
     padding-bottom: 0;
   }
   .not-found {
@@ -120,6 +123,7 @@
 
     .screen {
       height: 100%;
+      min-height: 0;
       overflow-y: auto;
       border-radius: var(--screen-radius);
       background: var(--bg);

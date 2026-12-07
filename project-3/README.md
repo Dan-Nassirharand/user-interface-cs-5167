@@ -66,7 +66,7 @@ More details: [Home Screen Documentation](./documentation/HomeScreenDocs.md)
 
 <img src="./documentation/images/algorithm-editor.png" alt="The algorithm editor with a live tile preview, editable settings, and radar chart." width="300" />
 
-**Create** starts a draft and **Customize** opens a saved algorithm. The scaled tile preview updates as you change the title, description, or icon. Adjust preferences with the radar chart and expand **Topics** to show the sliders. **Home** and the trash button follow the expanded list. **Confirm** saves the draft, **Home** discards it, and the trash button opens a delete confirmation.
+**Create** starts a draft and **Customize** opens a saved algorithm. The scaled tile preview updates as you change the title, description, or icon. Adjust preferences with the radar chart or open **Topics** to adjust sliders in a bottom sheet. **Close** returns to the editor. **Confirm** saves the draft, **Home** discards it, and the trash button opens a delete confirmation.
 
 [Per-Algorithm Screen Documentation](./documentation/AlgorithmScreenDocs.md)
 

@@ -19,6 +19,9 @@
 
   let iconPicker = $state()
   let iconSummary = $state()
+  let topicsOpen = $state(false)
+  let topicsTrigger = $state()
+  let topicsCloseButton = $state()
   let deleteOpen = $state(false)
   let deleteTrigger = $state()
   let cancelButton = $state()
@@ -44,6 +47,35 @@
     draft.icon = icon
     iconPicker.open = false
     iconSummary.focus()
+  }
+
+  async function openTopics() {
+    topicsOpen = true
+    await tick()
+    topicsCloseButton?.focus({ preventScroll: true })
+  }
+
+  async function closeTopics() {
+    topicsOpen = false
+    await tick()
+    topicsTrigger?.focus({ preventScroll: true })
+  }
+
+  function handleTopicsKeys(event) {
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      closeTopics()
+    }
+    if (event.key === 'Tab') {
+      const controls = event.currentTarget.querySelectorAll('button, input')
+      const first = controls[0]
+      const last = controls[controls.length - 1]
+      if (event.shiftKey ? document.activeElement === first : document.activeElement === last) {
+        event.preventDefault()
+        const next = event.shiftKey ? last : first
+        next.focus()
+      }
+    }
   }
 
   async function openDelete() {
@@ -76,7 +108,7 @@
   }
 </script>
 
-<form onsubmit={confirm} inert={deleteOpen}>
+<form onsubmit={confirm} inert={deleteOpen || topicsOpen}>
   <AppHeader prompt={id === null ? 'New Algorithm' : 'Edit Algorithm'}>
     <button type="submit" class="btn btn-primary" disabled={!draft?.title.trim()}>Confirm</button>
   </AppHeader>
@@ -116,7 +148,13 @@
 
     <div class="controls">
       <RadarChart bind:tags={draft.tags} />
-      <TopicFilters bind:topics={draft.topics} />
+      <button type="button" class="btn btn-secondary topics-trigger" aria-haspopup="dialog"
+        bind:this={topicsTrigger} onclick={openTopics}>
+        Topics
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m6 15 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
     </div>
   {:else}
     <p class="missing">This algorithm could not be found.</p>
@@ -135,6 +173,23 @@
     <button type="button" class="btn btn-secondary home-button" onclick={() => navigate('/')}>Home</button>
   </div>
 </form>
+
+{#if draft && topicsOpen}
+  <div class="overlay sheet-overlay">
+    <button type="button" class="sheet-backdrop" aria-label="Close Topics"
+      tabindex="-1" onclick={closeTopics}></button>
+    <dialog open class="topics-sheet" aria-modal="true" aria-labelledby="topics-heading"
+      onkeydown={handleTopicsKeys}>
+      <header class="sheet-header">
+        <h2 id="topics-heading">Topics</h2>
+        <button type="button" class="btn btn-secondary" bind:this={topicsCloseButton} onclick={closeTopics}>Close</button>
+      </header>
+      <div class="sheet-content">
+        <TopicFilters bind:topics={draft.topics} />
+      </div>
+    </dialog>
+  </div>
+{/if}
 
 {#if deleteOpen}
   <div class="overlay">
@@ -259,6 +314,10 @@
     gap: 0.75rem;
     padding-top: 1.25rem;
   }
+  .topics-trigger {
+    align-self: center;
+    min-width: 10rem;
+  }
 
   .missing {
     margin-top: 1.25rem;
@@ -312,6 +371,56 @@
     margin-top: 0.5rem;
     color: var(--text-muted);
     overflow-wrap: anywhere;
+  }
+
+  .sheet-overlay {
+    align-items: end;
+    justify-items: stretch;
+    overflow: hidden;
+    padding: 0;
+  }
+
+  .sheet-backdrop {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .topics-sheet {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-height: min(82dvh, 100%);
+    margin: 0;
+    padding: 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    animation: slide-up 0.2s ease-out;
+  }
+
+  .sheet-header {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sheet-content {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1rem 1.25rem max(1rem, env(safe-area-inset-bottom));
+  }
+
+  :global(html:has(dialog.topics-sheet[open])) {
+    overflow: hidden;
+  }
+
+  @keyframes slide-up {
+    from { transform: translateY(100%); }
   }
 
   .dialog-actions {
