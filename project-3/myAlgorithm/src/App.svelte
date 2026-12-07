@@ -1,9 +1,12 @@
 <script>
   import { path, matchRoute } from './lib/router.js'
+  import AlgorithmIcon from './lib/components/AlgorithmIcon.svelte'
+  import { algorithms, selectedId } from './lib/stores/algorithms.js'
   import Home from './pages/Home.svelte'
   import AlgorithmPage from './pages/AlgorithmPage.svelte'
 
   let route = $derived(matchRoute($path))
+  let selected = $derived($algorithms.find((algorithm) => algorithm.id === $selectedId))
   let screen = $state()
 
   // Start each page at the top. On a computer the page scrolls inside the phone frame.
@@ -16,7 +19,12 @@
 
 <!-- My Algorithm is a mobile interface. On a phone it fills the screen; on a computer it is
      shown inside a phone frame (see the styles below). -->
-<div class="device">
+<div class="device" class:has-footer={route.name === 'home' || route.name === 'algorithm'}>
+  <div class="island" class:expanded={!!selected} aria-hidden="true">
+    {#if selected}
+      <span class="island-icon"><AlgorithmIcon name={selected.icon} size={16} /></span>
+    {/if}
+  </div>
   <div class="screen" bind:this={screen}>
     <main>
       {#if route.name === 'home'}
@@ -39,11 +47,20 @@
   main {
     max-width: 480px;
     margin: 0 auto;
-    padding: 0 1rem 2rem;
+    padding: 0 clamp(1.125rem, 6vw, 1.5rem) 2rem;
+  }
+  .has-footer main {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    padding-bottom: 0;
   }
   .not-found {
     text-align: center;
     padding-top: 4rem;
+  }
+  .island {
+    display: none;
   }
 
   /* Phone frame on screens that are wide and tall enough to show it. */
@@ -58,38 +75,61 @@
     }
 
     .device {
+      --modal-inset: 12px;
+      --screen-radius: 44px;
       position: relative;
       width: 414px;
       height: min(860px, calc(100vh - 48px));
-      padding: 12px;
+      padding: var(--modal-inset);
       border-radius: 56px;
       background: #17151c;
       box-shadow:
         0 0 0 2px #3a3642,
         0 30px 80px rgb(29 27 36 / 35%);
+      /* Anchor fixed overlays to the frame instead of its scrolling content. */
+      transform: translateZ(0);
     }
-    /* Camera cutout at the top of the screen. */
-    .device::before {
-      content: '';
+    /* Expand horizontally around the center of the camera cutout. */
+    .island {
       position: absolute;
       top: 24px;
       left: 50%;
       z-index: 2;
       width: 96px;
       height: 28px;
+      display: flex;
+      align-items: center;
       border-radius: 999px;
       background: #17151c;
+      color: var(--accent-muted);
+      pointer-events: none;
       transform: translateX(-50%);
+      transition: width 0.2s ease;
+    }
+
+    .island.expanded {
+      width: 144px;
+    }
+
+    .island-icon {
+      display: grid;
+      place-items: center;
+      width: 24px;
+      margin-left: 4px;
     }
 
     .screen {
       height: 100%;
       overflow-y: auto;
-      border-radius: 44px;
+      border-radius: var(--screen-radius);
       background: var(--bg);
       scrollbar-width: none;
-      /* Makes position: fixed elements (such as popups) stay inside the phone screen. */
-      transform: translateZ(0);
+    }
+    .has-footer main {
+      min-height: 100%;
+    }
+    .screen:has(:global(dialog[open])) {
+      overflow-y: hidden;
     }
     .screen::-webkit-scrollbar {
       display: none;

@@ -15,16 +15,23 @@ The home screen follows the [final home sketch](../design/sketching.md#home-scre
 one question, **"Which algorithm today?"**, and shows the user's saved algorithms as tiles.
 
 - **Tiles:** each saved algorithm is a tile with its title, icon and a short description.
-  Tiles are laid out two across and three down.
+  Tiles are laid out two across and three down. Unused slots on a partially filled page
+  retain their space and blend into the background.
 - **Selecting:** tapping a tile selects it as the algorithm to use. The selected tile gets a
-  colored border, a filled icon and a check mark, and the text under the buttons says which algorithm is in
-  use (for example "Using Study Mode"). The selection is remembered when the app is closed.
+  colored border, a filled icon and a check mark. The status above the tiles says which algorithm is
+  in use (for example "Using Study Mode"). Tap the same tile again to clear the selection and
+  show the prompt to pick a tile.
+  The selection is remembered when the app is closed.
   This covers requirements 1 and 9: saving the state of a feed and swapping between named
   algorithms.
 - **Pages:** when there are more than six algorithms, the user swipes left and right through
   pages, as in the sketch. On a computer, the pages can be dragged with the mouse. The dots
-  under the tiles show the current page and can be tapped to jump to a page. Keyboard users can
+  directly above Customize show the current page and can be tapped to jump to a page. Keyboard users can
   focus the tiles area and use the arrow keys.
+- **Reorder:** press and hold a tile until it lifts, then drag it to a new position. The tile
+  follows the pointer or finger while nearby tiles slide aside to show where it will land.
+  Hold the tile near the left or right edge momentarily, or move over a page dot, to switch
+  pages. Release over a tile slot to save the new order. The current selection stays active.
 - **Create:** the button in the top right opens the per-algorithm screen to create a new
   algorithm.
 - **Customize:** the button under the tiles opens the selected algorithm on the per-algorithm
@@ -40,7 +47,7 @@ The prompt at the top is a static question. Creating an algorithm by typing a pr
 
 ### Design choices
 
-- **Selection is separate from editing.** Tapping a tile only selects it; editing takes a
+- **Selection is separate from editing.** Tapping a tile toggles its selection. Editing takes a
   second, deliberate tap on Customize. Choosing today's algorithm is the most common action,
   so it takes one tap and cannot change an algorithm by accident.
 - **Familiar patterns.** Swiping between pages with dots, and a check mark on the selected
@@ -56,8 +63,9 @@ The prompt at the top is a static question. Creating an algorithm by typing a pr
 ## Phone Frame
 
 My Algorithm is a mobile interface. On a phone it fills the screen. On a computer, such as a
-laptop at the showcase, it is shown inside a phone frame so that it looks and is sized the way
-it was designed, instead of a narrow column in the middle of a wide window.
+laptop at the showcase, it is shown inside a fixed-size phone frame. The island expands
+horizontally to display the selected algorithm's icon on the left and returns to its original size
+when the selection is cleared.
 
 <img src="./images/phone-frame.png" alt="The home screen shown inside a phone frame in the middle of a desktop browser window" width="600" />
 

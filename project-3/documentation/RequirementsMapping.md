@@ -15,9 +15,9 @@ are in the MVP was decided in [Sketching](../design/sketching.md#requirements-in
 | # | Requirement | What was built | Screen | Owner | Status |
 | -------- | -------- | -------- | -------- | -------- | -------- |
 | 1, 9 | Save the state of a feed and swap between named algorithms | Saved algorithms are tiles on Home; tapping one selects it, and the selection is remembered | Home | Person 1 | ✅ |
-| 1, 9 | | Confirm saves an algorithm's name and settings | Per-algorithm | Person 2 | 🔄 |
+| 1, 9 | | Confirm saves an algorithm's name and settings | Per-algorithm | Person 2 | ✅ |
 | 11 | Manage saved algorithms | Create and Customize buttons on Home | Home | Person 1 | ✅ |
-| 11 | | Edit the title, description and icon with a live preview; delete with a confirmation popup | Per-algorithm | Person 2 | 🔄 |
+| 11 | | Edit the title, description and icon with a live preview; delete with a confirmation popup | Per-algorithm | Person 2 | ✅ |
 | 3, 7 | Edit interests and filter content out | Bindable Topics dropdown with eight sliders from −100 (filter out) to +100 (prefer) | Per-algorithm | Person 3 | ✅ |
 | 2 | Manage new vs. familiar content | Interactive *New* radar axis with pointer and keyboard controls | Per-algorithm | Person 3 | ✅ |
 | 995 (soft) | Block AI content | *AI* topic can be set to −100 in the saved configuration | Per-algorithm | Person 3 | ✅ |
@@ -37,12 +37,12 @@ are in the MVP was decided in [Sketching](../design/sketching.md#requirements-in
 | Requirement | How we meet it | Where | Owner | Status |
 | -------- | -------- | -------- | -------- | -------- |
 | Pick an important problem | Users have little visibility into or control over their social media feed algorithms | [Problem Statement](../design/problem-statement.md) | Team | ✅ |
-| Design and develop a prototype | A Svelte web app with a home screen and a per-algorithm screen | `myAlgorithm/` | Everyone | 🔄 |
-| Served publicly on the web | Built and published to GitHub Pages by GitHub Actions | [Deployment](./HomeScreenDocs.md#deployment) | Person 1 | ✅ (live after merge to `main`) |
-| Text descriptions of how the UI works | One document per screen, linked from the README | `documentation/` | Everyone | 🔄 |
-| Screenshots | Taken from the running app | `documentation/images/` | Everyone | 🔄 |
+| Design and develop a prototype | A Svelte web app with a home screen and a per-algorithm screen | `myAlgorithm/` | Everyone | ✅ |
+| Served publicly on the web | Built and published to GitHub Pages by GitHub Actions | [Deployment](./HomeScreenDocs.md#deployment) | Person 1 | 🔄 (workflow configured; public URL returned 404 during verification) |
+| Text descriptions of how the UI works | One document per screen, linked from the README | `documentation/` | Everyone | ✅ |
+| Screenshots | Taken from the running app | `documentation/images/` | Everyone | ✅ |
 | Demo video | | README | Person 3 | ⬜ |
-| Same format as earlier projects, including AI use | README follows Project 2's sections; AI disclosure in the README and each screen's document | README | Person 2 | 🔄 |
+| Same format as earlier projects, including AI use | README follows Project 2's sections; AI disclosure in the README and each screen's document | README | Person 2 | ✅ |
 | Describe why the problem is important | Why It Matters, Who Is Affected, Current and Future Impact | [Problem Statement](../design/problem-statement.md) | Team | ✅ |
 | Explain how the UI addresses the problem | Opportunity section, plus the interview requirements table above | [Problem Statement](../design/problem-statement.md#opportunity) | Team | ✅ |
 | The work must be new | My Algorithm is a new app, not adapted from an earlier project | | | ✅ |

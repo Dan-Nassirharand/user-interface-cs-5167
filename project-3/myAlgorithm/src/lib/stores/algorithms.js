@@ -154,6 +154,20 @@ export function selectAlgorithm(id) {
   selectedId.set(id)
 }
 
+export function reorderAlgorithms(list, id, position) {
+  const from = list.findIndex((algorithm) => algorithm.id === id)
+  const to = Math.min(position, list.length - 1)
+  if (from < 0 || to < 0 || from === to) return list
+  const reordered = [...list]
+  const [algorithm] = reordered.splice(from, 1)
+  reordered.splice(to, 0, algorithm)
+  return reordered
+}
+
+export function moveAlgorithm(id, position) {
+  algorithms.update((list) => reorderAlgorithms(list, id, position))
+}
+
 // For demos and testing: put the sample algorithms back.
 export function resetToSamples() {
   algorithms.set(structuredClone(SAMPLE_ALGORITHMS))

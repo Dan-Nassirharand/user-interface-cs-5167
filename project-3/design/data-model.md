@@ -55,7 +55,8 @@ algorithms are loaded the first time the app opens, so the home page has two pag
 | `createAlgorithm(fields)` | Saves a new algorithm, selects it and returns its new `id`. Any field left out gets a default. |
 | `updateAlgorithm(id, changes)` | Saves changes. `tags` and `topics` are merged key by key, so `{ tags: { funny: 70 } }` changes only Funny. |
 | `deleteAlgorithm(id)` | Removes an algorithm. If it was selected, nothing is selected afterwards. |
-| `selectAlgorithm(id)` | Selects an algorithm. |
+| `selectAlgorithm(id)` | Selects an algorithm. Pass `null` to clear the selection. |
+| `moveAlgorithm(id, position)` | Moves an algorithm to a zero-based position in the saved list. A drop in an unused slot on the final page moves it to the end. |
 | `resetToSamples()` | Puts the eight sample algorithms back (handy for demos and testing). |
 
 ## Shared components and styles
@@ -72,9 +73,10 @@ algorithms are loaded the first time the app opens, so the home page has two pag
 On a computer, the whole app is shown inside a phone frame (`App.svelte`), and pages scroll
 inside the frame, not the browser window. Keep this in mind for:
 
-- **Popups** (such as the delete confirmation): use an element with `position: fixed; inset: 0`
-  for the overlay. It stays inside the phone screen. Avoid `<dialog>.showModal()`, which always
-  covers the whole browser window.
+- **Popups** (such as the delete confirmation): anchor the fixed overlay to the phone frame
+  using `inset: var(--modal-inset, 0px)`. On mobile it covers the viewport. The frame stays in
+  place when the content scrolls. A dialog opened with `showModal()` would cover the whole
+  browser window on desktop.
 - **Scrolling from code**: scroll the element, not `window`.
 
 Example of the per-algorithm page using these:
