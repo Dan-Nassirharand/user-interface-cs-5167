@@ -64,11 +64,17 @@ More details: [Home Screen Documentation](./documentation/HomeScreenDocs.md)
 
 ### Per-Algorithm Screen
 
-<img src="./documentation/images/algorithm-editor.png" alt="The algorithm editor with a live tile preview, editable settings, and radar chart." width="300" />
+| Editor and radar chart | Topic filters |
+| --- | --- |
+| <img src="./documentation/images/algorithm-editor.png" alt="The algorithm editor with a live tile preview, editable settings, and five-axis radar chart." width="300" /> | <img src="./documentation/images/content-customization-topics.jpg" alt="The Topics sheet with all eight sliders, signed preference values, and guidance to move left to filter out or right to prefer." width="300" /> |
 
-**Create** starts a draft and **Customize** opens a saved algorithm. The scaled tile preview updates as you change the title, description, or icon. Adjust preferences with the radar chart or open **Topics** to adjust sliders in a bottom sheet. **Close** returns to the editor. **Confirm** saves the draft, **Home** discards it, and the trash button opens a delete confirmation.
+**Create** starts a draft and **Customize** opens a saved algorithm. The scaled tile preview updates as you change the title, description, or icon. **Confirm** saves the draft, **Home** discards it, and the trash button opens a delete confirmation.
+
+The radar chart lets users drag five points to adjust **Funny**, **Long**, **New**, **Informative**, and **Romance**, with the polygon and values updating immediately. **Topics** opens a bottom sheet with eight sliders from **−100 (completely filter out)** through **0 (neutral)** to **+100 (strongly prefer)**. Labels and value descriptions appear above each slider. **Close** returns to the editor and keeps the changes in the draft until Confirm is pressed.
 
 [Per-Algorithm Screen Documentation](./documentation/AlgorithmScreenDocs.md)
+
+[Content Customization Documentation](./documentation/ContentCustomization.md)
 
 ### How the Requirements Were Addressed
 
@@ -148,7 +154,7 @@ An AI research agent searched for and summarized sources, starting from sources 
 
 ### Implementation and Screen Documentation
 
-Claude Code assisted with the home screen, shared components, routing, and deployment. OpenAI Codex implemented the editor, integrated the existing radar and topic controls, verified browser flows, and captured the editor screenshots. See the [Home Screen Documentation](./documentation/HomeScreenDocs.md#ai-disclosure) and [Per-Algorithm Screen Documentation](./documentation/AlgorithmScreenDocs.md#ai-disclosure).
+Claude Code assisted with the home screen, shared components, routing, and deployment. OpenAI Codex implemented the editor, the radar chart and topic filters, integrated the existing radar and topic controls, verified browser flows, and captured the editor screenshots. See the [Home Screen Documentation](./documentation/HomeScreenDocs.md#ai-disclosure), [Per-Algorithm Screen Documentation](./documentation/AlgorithmScreenDocs.md#ai-disclosure) and [Content Customization AI Implementation Disclosure](./documentation/ContentCustomization.md#ai-implementation-disclosure).
 
 ### Final Documentation
 
@@ -162,8 +168,7 @@ OpenAI Codex drafted the editor instructions, updated the implementation overvie
 [⬆️ Back to Table of Contents](#project-3-my-algorithm)
 
 ## Demo Video
-
-*TODO*
+[▶️ Click here to watch the video demo](https://drive.google.com/file/d/1J-JHNYOnTW6tzL8gZ1v_xcTPjO0NsR6l/view)
 
 [⬆️ Back to Table of Contents](#project-3-my-algorithm)
 
